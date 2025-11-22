@@ -77,6 +77,7 @@ class AzureCloudClientFactory(
                     param.getParameter(AzureConstants.NETWORK_ID),
                     param.getParameter(AzureConstants.SUBNET_ID),
                     param.getParameter(AzureConstants.VM_NAME_PREFIX),
+                    param.getParameter(AzureConstants.DISPLAY_NAME),
                     param.getParameter(AzureConstants.VM_SIZE),
                     (param.getParameter(AzureConstants.VM_PUBLIC_IP) ?: "").toBoolean(),
                     (param.getParameter(AzureConstants.MAX_INSTANCES_COUNT) ?: "1").toInt(),

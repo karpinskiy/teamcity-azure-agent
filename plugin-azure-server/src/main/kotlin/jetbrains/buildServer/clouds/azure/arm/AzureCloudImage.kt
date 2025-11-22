@@ -125,9 +125,7 @@ class AzureCloudImage(
      */
     private fun createInstance(userData: CloudInstanceUserData): AzureCloudInstance {
         val instance = createAzureCloudInstance()
-        val displayName = myImageDetails.displayName ?: myImageDetails.sourceId
-        val agentName = "$displayName (${instance.name})"
-        val data = AzureUtils.setVmNameForTag(userData, agentName)
+        val data = AzureUtils.setVmNameForTag(userData, instance.name)
 
         myScope.launch {
             val hash = handler!!.getImageHash(imageDetails)
