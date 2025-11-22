@@ -33,7 +33,10 @@ class AzureCloudImage(
     private val myApiConnector: AzureApiConnector,
     private val myScope: CoroutineScope,
     private val myInstanceListener: AzureInstanceEventListener
-) : AbstractCloudImage<AzureCloudInstance, AzureCloudImageDetails>(myImageDetails.sourceId, myImageDetails.sourceId) {
+) : AbstractCloudImage<AzureCloudInstance, AzureCloudImageDetails>(
+    myImageDetails.displayName ?: myImageDetails.sourceId,  // name (for display)
+    myImageDetails.sourceId                                  // id (for identification)
+) {
 
     private val myImageHandlers = mapOf(
         AzureCloudImageType.Vhd to AzureVhdHandler(myApiConnector),
@@ -122,7 +125,9 @@ class AzureCloudImage(
      */
     private fun createInstance(userData: CloudInstanceUserData): AzureCloudInstance {
         val instance = createAzureCloudInstance()
-        val data = AzureUtils.setVmNameForTag(userData, instance.name)
+        val displayName = myImageDetails.displayName ?: myImageDetails.sourceId
+        val agentName = "$displayName (${instance.name})"
+        val data = AzureUtils.setVmNameForTag(userData, agentName)
 
         myScope.launch {
             val hash = handler!!.getImageHash(imageDetails)

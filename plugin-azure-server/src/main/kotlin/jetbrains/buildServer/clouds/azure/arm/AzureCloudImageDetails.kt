@@ -33,6 +33,8 @@ class AzureCloudImageDetails(
         val subnetId: String?,
         @SerializedName(AzureConstants.VM_NAME_PREFIX)
         val vmNamePrefix: String? = null,
+        @SerializedName(AzureConstants.DISPLAY_NAME)
+        val displayName: String? = null,
         @SerializedName(AzureConstants.VM_SIZE)
         val vmSize: String?,
         @SerializedName(AzureConstants.VM_PUBLIC_IP)

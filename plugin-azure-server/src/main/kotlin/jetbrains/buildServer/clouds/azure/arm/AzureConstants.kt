@@ -70,6 +70,9 @@ class AzureConstants {
     val vmNamePrefix: String
         get() = VM_NAME_PREFIX
 
+    val displayName: String
+        get() = DISPLAY_NAME
+
     val vmPublicIp: String
         get() = VM_PUBLIC_IP
 
@@ -163,6 +166,7 @@ class AzureConstants {
         const val MAX_INSTANCES_COUNT = "maxInstances"
         const val VM_SIZE = "vmSize"
         const val VM_NAME_PREFIX = "vmNamePrefix"
+        const val DISPLAY_NAME = "displayName"
         const val VM_PUBLIC_IP = "vmPublicIp"
         const val VM_USERNAME = "vmUsername"
         const val VM_PASSWORD = Constants.SECURE_PROPERTY_PREFIX + "vmPassword"
